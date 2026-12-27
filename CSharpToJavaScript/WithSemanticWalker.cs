@@ -142,6 +142,13 @@ internal class WithSemanticWalker : CSharpSyntaxWalker
 		}
 		base.VisitConditionalExpression(node);
 	}
+	public override void VisitConditionalAccessExpression(ConditionalAccessExpressionSyntax node)
+	{
+		if (node.Expression is IdentifierNameSyntax syntax)
+			TryReplaceIdentifierWithThis(syntax);
+			
+		base.VisitConditionalAccessExpression(node);
+	}
 	public override void VisitSwitchStatement(SwitchStatementSyntax node)
 	{
 		base.VisitSwitchStatement(node);

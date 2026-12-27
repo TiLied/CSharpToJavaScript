@@ -712,6 +712,10 @@ internal class WithSemanticWalker : CSharpSyntaxWalker
 		if (symbol.Kind == SymbolKind.Namespace)
 			return;
 
+		//If the assembly name does not start with "System", it is unlikely to be built-in, return.
+		if (symbol.ContainingAssembly != null && (symbol.ContainingAssembly.Name.StartsWith("System") == false))
+			return;
+
 		//If the node is a var, keep it(return) for extra safety, most likely, it will be replaced later in the WithoutSemanticRewriter.
 		if (node.IsVar)
 			return;

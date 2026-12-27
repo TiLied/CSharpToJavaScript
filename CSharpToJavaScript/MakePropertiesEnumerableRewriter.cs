@@ -9,85 +9,86 @@ internal class MakePropertiesEnumerableRewriter : CSharpSyntaxRewriter
 {
 	public override SyntaxNode? VisitClassDeclaration(ClassDeclarationSyntax node)
 	{
+		int constructorIndex = -1;
+
 		for (int i = 0; i < node.Members.Count; i++)
 		{
-			//properties need to be handled in VisitClassDeclaration
-			if (node.Members[i].IsKind(SyntaxKind.PropertyDeclaration))
+			if (node.Members[i] is ConstructorDeclarationSyntax)
 			{
-				PropertyDeclarationSyntax _prop = (PropertyDeclarationSyntax)node.Members[i];
+				constructorIndex = i;
+				break;
+			}
+		}
 
-				if (_prop.AccessorList != null)
+		if (constructorIndex == -1)
+		{
+			Log.WarningLine($"Constructor is 'null' for: '{node.Identifier}'. 'MakePropertiesEnumerable' option is ignored!");
+		}
+		else
+		{
+			for (int i = 0; i < node.Members.Count; i++)
+			{
+				//properties need to be handled in VisitClassDeclaration
+				if (node.Members[i].IsKind(SyntaxKind.PropertyDeclaration))
 				{
-					int _constructorIndex = -1;
-					string _enumProp = $"Object.defineProperty(this, '{_prop.Identifier}', {{ enumerable: true, ";
+					PropertyDeclarationSyntax _prop = (PropertyDeclarationSyntax)node.Members[i];
 
-					for (int j = 0; j < node.Members.Count; j++)
+					if (_prop.AccessorList != null)
 					{
-						if (node.Members[j] is ConstructorDeclarationSyntax)
-						{
-							_constructorIndex = j;
-							break;
-						}
-					}
+						string _enumProp = $"Object.defineProperty(this, '{_prop.Identifier}', {{ enumerable: true, ";
 
-					//TODO!
-					//somehow without ToString.
-					string _getSetStr = _prop.AccessorList.ToString().Trim().Replace(" ", "");
-					
-					if (_getSetStr == "{get;set;}" || _getSetStr == "{get;}")
-					{
-						string _fieldIdentifier = $"#_{_prop.Identifier}_";
+						//TODO!
+						//somehow without ToString.
+						string _getSetStr = _prop.AccessorList.ToString().Trim().Replace(" ", "");
 
-						FieldDeclarationSyntax _field = SyntaxFactory.FieldDeclaration(
-							SyntaxFactory.VariableDeclaration(SyntaxFactory.IdentifierName(""),
-							  SyntaxFactory.SingletonSeparatedList(
-							  SyntaxFactory.VariableDeclarator(
-							  SyntaxFactory.Identifier(_fieldIdentifier).WithLeadingTrivia(_prop.Identifier.LeadingTrivia))
-								.WithInitializer(_prop.Initializer))))
-								.WithTrailingTrivia(_prop.GetTrailingTrivia())
-								.WithModifiers(_prop.Modifiers);
+						if (_getSetStr == "{get;set;}" || _getSetStr == "{get;}")
+						{
+							string _fieldIdentifier = $"#_{_prop.Identifier}_";
 
-						if (_getSetStr.Contains("get;"))
-						{
-							_enumProp += $"get: function() {{ return this.{_fieldIdentifier}; }}";
-						}
-						
-						if (_getSetStr.Contains("get;") && _getSetStr.Contains("set;"))
-						{
-							_enumProp += $", set: function (value) {{ this.{_fieldIdentifier} = value; }} }}";
-						}
+							FieldDeclarationSyntax _field = SyntaxFactory.FieldDeclaration(
+								SyntaxFactory.VariableDeclaration(SyntaxFactory.IdentifierName(""),
+								  SyntaxFactory.SingletonSeparatedList(
+								  SyntaxFactory.VariableDeclarator(
+								  SyntaxFactory.Identifier(_fieldIdentifier).WithLeadingTrivia(_prop.Identifier.LeadingTrivia))
+									.WithInitializer(_prop.Initializer))))
+									.WithTrailingTrivia(_prop.GetTrailingTrivia())
+									.WithModifiers(_prop.Modifiers);
 
-						if (_constructorIndex == -1)
-						{
-							Log.WarningLine($"Constructor is 'null' for: '{node.Identifier}'. 'MakePropertiesEnumerable' option is ignored!");
-						}
-						else
-						{
+							if (_getSetStr.Contains("get;"))
+							{
+								_enumProp += $"get: function() {{ return this.{_fieldIdentifier}; }}";
+							}
+
+							if (_getSetStr.Contains("get;") && _getSetStr.Contains("set;"))
+							{
+								_enumProp += $", set: function (value) {{ this.{_fieldIdentifier} = value; }} }}";
+							}
+
 							//Replace a property with a field.
 							node = node.ReplaceNode(node.Members[i], _field);
-							
-							ConstructorDeclarationSyntax _constr = (ConstructorDeclarationSyntax)node.Members[_constructorIndex];
+
+							ConstructorDeclarationSyntax _constr = (ConstructorDeclarationSyntax)node.Members[constructorIndex];
 
 							if (_constr.Body == null)
 							{
 								Log.WarningLine("Block body must exist, it is 'null'! 'MakePropertiesEnumerable' option is ignored!");
 								continue;
 							}
-							
+
 							_enumProp += ")";
-							
+
 							node = node.ReplaceNode(_constr.Body,
 								_constr.Body.WithStatements(_constr.Body.Statements.Insert(0,
 										SyntaxFactory.ExpressionStatement(
 											SyntaxFactory.IdentifierName(_enumProp))
 											.WithTrailingTrivia(SyntaxFactory.LineFeed))).WithLeadingTrivia(_constr.Body.GetLeadingTrivia()).WithTrailingTrivia(_constr.Body.GetTrailingTrivia()));
+
 						}
-						
 					}
 				}
 			}
 		}
-
+		
 		return node;
 	}
 }

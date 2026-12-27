@@ -151,7 +151,7 @@ public static class CSTOJS
 				files[i].DebugStrings[1] = _root.ToFullString();
 				
 				files[i].DebugStrings[1] += "\n--- --- ---\n";
-				files[i].DebugStrings[1] += "_withoutSemanticRewriter_Debug.ReplaceTokens:";
+				files[i].DebugStrings[1] += "_withoutSemanticRewriter_Debug.ReplacedTokens:";
 				files[i].DebugStrings[1] += "\n--- --- ---\n";
 				foreach (KeyValuePair<SyntaxToken, SyntaxToken> _tokens in _withoutSemanticRewriter_Debug.ReplacedTokens)
 				{
@@ -435,8 +435,23 @@ public static class CSTOJS
 				else
 					assemblyMetadata.Add(_name, _path);
 			}
+
+			//
+			//Add "System.Linq.Expressions.dll" by default to resolve:
+			//error CS1980: Cannot define a class or member that utilizes 'dynamic' because the compiler required type 'System.Runtime.CompilerServices.DynamicAttribute' cannot be found. Are you missing a reference?
+			//For whatever reason, it is in "System.Linq.Expressions.dll" and not in "System.Runtime.dll" despite the namespace...
+			if (File.Exists(Path.Combine(objectAssemblyPath, "System.Linq.Expressions.dll")))
+			{
+				_name = "System.Linq.Expressions.dll";
+				_path = Path.Combine(objectAssemblyPath, _name);
+
+				if (assemblyMetadata.ContainsKey(_name))
+					assemblyMetadata[_name] = _path;
+				else
+					assemblyMetadata.Add(_name, _path);
+			}
 		}
-		
+
 		if (customPath != null)
 		{
 			string[] _paths = Directory.GetFiles(customPath, "*.dll", SearchOption.AllDirectories);

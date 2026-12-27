@@ -19,7 +19,9 @@ internal class WithSemanticWalker : CSharpSyntaxWalker
 
 	private bool _NoneWithTrailingDotRemoved = false;
 
-	public Dictionary<SyntaxNode, SyntaxNode> ReplaceNodes = new();
+	public OrderedDictionary<SyntaxNode, SyntaxNode> ReplaceNodes = new();
+	public OrderedDictionary<SyntaxToken, SyntaxToken> ReplaceTokens = new();
+	
 	public Dictionary<string, List<string>> ImportClasses = new();
 	public Dictionary<string, List<string>> ImportFromAttribute = new();
 
@@ -54,7 +56,7 @@ internal class WithSemanticWalker : CSharpSyntaxWalker
 		if (_CurrentClassSymbol != null)
 		{
 			ImmutableArray<AttributeData> _attributeData = _CurrentClassSymbol.GetAttributes();
-			ProcessAttributes<ClassDeclarationSyntax>(_attributeData, node);
+			ProcessAttributesForDecl<ClassDeclarationSyntax>(_attributeData, node, node.Identifier);
 		}
 
 		//Process class after storing symbol.
@@ -69,7 +71,7 @@ internal class WithSemanticWalker : CSharpSyntaxWalker
 		if (symbol != null)
 		{
 			ImmutableArray<AttributeData> _attributeData = symbol.GetAttributes();
-			ProcessAttributes<TypeSyntax>(_attributeData, node.ReturnType);
+			ProcessAttributesForDecl<TypeSyntax>(_attributeData, node.ReturnType, node.Identifier);
 		}
 	}
 
@@ -83,7 +85,7 @@ internal class WithSemanticWalker : CSharpSyntaxWalker
 		if (symbol != null)
 		{
 			ImmutableArray<AttributeData> _attributeData = symbol.GetAttributes();
-			ProcessAttributes<VariableDeclarationSyntax>(_attributeData, node.Declaration);
+			ProcessAttributesForDecl<VariableDeclarationSyntax>(_attributeData, node.Declaration, node.Declaration.Variables[0].Identifier);
 		}
 	}
 
@@ -96,7 +98,7 @@ internal class WithSemanticWalker : CSharpSyntaxWalker
 		if (symbol != null)
 		{
 			ImmutableArray<AttributeData> _attributeData = symbol.GetAttributes();
-			ProcessAttributes<TypeSyntax>(_attributeData, node.Type);
+			ProcessAttributesForDecl<TypeSyntax>(_attributeData, node.Type, node.Identifier);
 		}
 	}
 
@@ -785,9 +787,9 @@ internal class WithSemanticWalker : CSharpSyntaxWalker
 
 		return symbol;
 	}
-	
-	//Only Ignore/Import. TODO? rest?
-	private void ProcessAttributes<T>(ImmutableArray<AttributeData> attributes, T nodeToReplace) where T : SyntaxNode
+
+	//Only Ignore/Import/Value. The rest is not needed, I think...
+	private void ProcessAttributesForDecl<T>(ImmutableArray<AttributeData> attributes, T nodeToReplace, SyntaxToken identifier) where T : SyntaxNode
 	{
 		for (int i = 0; i < attributes.Length; i++)
 		{
@@ -818,6 +820,13 @@ internal class WithSemanticWalker : CSharpSyntaxWalker
 					}
 					else
 						ImportFromAttribute.Add(_importFrom, new() { _importWhat });
+					continue;
+				}
+				if (attributes[i].AttributeClass!.Name == nameof(ValueAttribute))
+				{
+					string? _v = attributes[i].ConstructorArguments[0].Value.ToString();
+
+					ReplaceTokens.Add(identifier, SyntaxFactory.Identifier(_v).WithLeadingTrivia(identifier.LeadingTrivia).WithTrailingTrivia(identifier.TrailingTrivia));
 					continue;
 				}
 			}

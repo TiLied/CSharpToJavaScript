@@ -110,10 +110,13 @@ public static class CSTOJS
 
 			_withSemanticWalker.Visit(_root);
 
-			_root = _root.ReplaceNodes(_withSemanticWalker.ReplaceNodes.Keys, (o, r) =>
+			_root = _root.ReplaceSyntax(nodes: _withSemanticWalker.ReplaceNodes.Keys, computeReplacementNode: (o, r) =>
 			{
 				return _withSemanticWalker.ReplaceNodes[o];
-			});
+			}, tokens: _withSemanticWalker.ReplaceTokens.Keys, computeReplacementToken: (o, r) =>
+			{
+				return _withSemanticWalker.ReplaceTokens[o];
+			}, trivia: null, computeReplacementTrivia: null);
 			
 			ProcessBuiltIns _processBuiltIns = new();
 			_root = _processBuiltIns.ProcessRoot(_root);
@@ -131,6 +134,19 @@ public static class CSTOJS
 					files[i].DebugStrings[0] += "|\n";
 					files[i].DebugStrings[0] += $"\tReplaced node (data annotations: {_nodes.Value.GetAllDataAnnotation()}): \n|";
 					files[i].DebugStrings[0] += _nodes.Value.ToFullString();
+					files[i].DebugStrings[0] += "|\n";
+				}
+				
+				files[i].DebugStrings[0] += "\n--- --- ---\n";
+				files[i].DebugStrings[0] += "_withSemanticWalker.ReplaceTokens:";
+				files[i].DebugStrings[0] += "\n--- --- ---\n";
+				foreach (KeyValuePair<SyntaxToken, SyntaxToken> _token in _withSemanticWalker.ReplaceTokens)
+				{
+					files[i].DebugStrings[0] += $"\tToken ({_token.Key.GetLocation().GetLineSpan()}): \n|";
+					files[i].DebugStrings[0] += _token.Key.ToFullString();
+					files[i].DebugStrings[0] += "|\n";
+					files[i].DebugStrings[0] += $"\tReplaced token (data annotations: {_token.Value.GetAllDataAnnotation()}): \n|";
+					files[i].DebugStrings[0] += _token.Value.ToFullString();
 					files[i].DebugStrings[0] += "|\n";
 				}
 			}

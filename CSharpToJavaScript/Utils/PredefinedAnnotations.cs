@@ -30,4 +30,7 @@ internal class PredefinedAnnotations
 	public static SyntaxAnnotation EqualsEqualsEquals { get; } = new(Global_Kind, EqualsEqualsEquals_Data);
 	public const string ExclamationEqualsEquals_Data = "!==";
 	public static SyntaxAnnotation ExclamationEqualsEquals { get; } = new(Global_Kind, ExclamationEqualsEquals_Data);
+
+	public const string TransparentBlock_Data = "TransparentBlock";
+	public static SyntaxAnnotation TransparentBlock { get; } = new(Global_Kind, TransparentBlock_Data);
 }

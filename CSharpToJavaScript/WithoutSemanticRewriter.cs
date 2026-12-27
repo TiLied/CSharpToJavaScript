@@ -331,6 +331,22 @@ internal class WithoutSemanticRewriter : CSharpSyntaxRewriter
 
 		return node;
 	}
+
+	public override SyntaxNode? VisitBlock(BlockSyntax node)
+	{
+		node = (BlockSyntax)base.VisitBlock(node)!;
+		
+		for (int i = node.Statements.Count - 1; i >= 0; i--)
+		{
+			if (node.Statements[i] is BlockSyntax && node.Statements[i].HasDataAnnotation(PredefinedAnnotations.TransparentBlock_Data))
+			{
+				node = node.WithStatements(node.Statements.InsertRange(i + 1, ((BlockSyntax)node.Statements[i]).Statements));
+				node = RemoveNode_Local(node, node.Statements[i], SyntaxRemoveOptions.KeepNoTrivia);
+			}
+		}
+		
+		return node;
+	}
 	public override SyntaxNode? VisitLocalFunctionStatement(LocalFunctionStatementSyntax node)
 	{
 		node = (LocalFunctionStatementSyntax)base.VisitLocalFunctionStatement(node)!;
@@ -372,7 +388,63 @@ internal class WithoutSemanticRewriter : CSharpSyntaxRewriter
 			node = ReplaceTokens_Local(node, node.Modifiers, (o, r) => SyntaxFactory.Token(SyntaxKind.None));
 		}
 
-		return node;
+		List<StatementSyntax> statements = new();
+		List<SyntaxNode> toRemove = new();
+		
+		for (int i = 0; i < node!.Declaration.Variables.Count; i++)
+		{
+			if (node.Declaration.Variables[i].Initializer != null)
+			{
+				if (node.Declaration.Variables[i].Initializer!.Value.IsKind(SyntaxKind.ObjectCreationExpression))
+				{
+					ObjectCreationExpressionSyntax _object = (ObjectCreationExpressionSyntax)node.Declaration.Variables[i].Initializer!.Value;
+					if (_object.Initializer != null)
+					{
+						InitializerExpressionSyntax _initializer = _object.Initializer;
+
+						toRemove.Add(_initializer);
+						
+						for (int j = 0; j < _initializer.Expressions.Count; j++)
+						{
+							AssignmentExpressionSyntax? _assignment = _initializer.Expressions[j] as AssignmentExpressionSyntax;
+
+							if (_assignment != null)
+							{
+								ExpressionStatementSyntax _statement = SyntaxFactory.ExpressionStatement(
+								SyntaxFactory.AssignmentExpression(SyntaxKind.SimpleAssignmentExpression,
+									SyntaxFactory.MemberAccessExpression(SyntaxKind.SimpleMemberAccessExpression,
+										SyntaxFactory.IdentifierName(node.Declaration.Variables[i].Identifier).WithoutTrailingTrivia(),
+											(SimpleNameSyntax)_assignment.Left), _assignment.OperatorToken,
+											_assignment.Right.WithoutTrailingTrivia()).WithLeadingTrivia(_assignment.GetLeadingTrivia()));
+
+								statements.Add(_statement);
+							}
+							else
+							{
+								Log.WarningLine($"{_initializer.Expressions[j]} is not AssignmentExpressionSyntax.");
+							}
+						}
+					}
+				}
+			}
+		}
+
+
+		if (statements.Count != 0)
+		{
+			//Remove initializers.
+			node = RemoveNodes_Local(node, toRemove, SyntaxRemoveOptions.KeepNoTrivia);
+
+			statements[statements.Count - 1] = statements[statements.Count - 1].WithTrailingTrivia(node.GetTrailingTrivia());
+			
+			//insert a node 
+			statements.Insert(0, node.WithoutTrailingTrivia());
+			
+			BlockSyntax transparentBlock = SyntaxFactory.Block(SyntaxFactory.List(statements)).WithAdditionalAnnotations(PredefinedAnnotations.TransparentBlock);
+			return transparentBlock;
+		}
+		else
+			return node;
 	}
 
 	public override SyntaxNode? VisitVariableDeclaration(VariableDeclarationSyntax node)
@@ -794,6 +866,10 @@ internal class WithoutSemanticRewriter : CSharpSyntaxRewriter
 	{
 		return node.RemoveNode(nodeToRemove, options);
 	}
+	internal virtual T? RemoveNodes_Local<T>(T node, List<SyntaxNode> nodesToRemove, SyntaxRemoveOptions options) where T : SyntaxNode
+	{
+		return node.RemoveNodes(nodesToRemove, options);
+	}
 }
 
 internal class WithoutSemanticRewriter_Debug : WithoutSemanticRewriter
@@ -872,5 +948,13 @@ internal class WithoutSemanticRewriter_Debug : WithoutSemanticRewriter
 	{
 		RemovedNodes.Add(nodeToRemove, options);
 		return node.RemoveNode(nodeToRemove, options);
+	}
+	internal override T RemoveNodes_Local<T>(T node, List<SyntaxNode> nodesToRemove, SyntaxRemoveOptions options)
+	{
+		for (int i = 0; i < nodesToRemove.Count; i++)
+		{
+			RemovedNodes.Add(nodesToRemove[i], options);
+		}
+		return node.RemoveNodes(nodesToRemove, options);
 	}
 }

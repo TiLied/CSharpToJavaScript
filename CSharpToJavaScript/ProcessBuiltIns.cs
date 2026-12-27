@@ -386,23 +386,26 @@ internal class ProcessBuiltIns
 
 	public SyntaxNode ProcessRoot(SyntaxNode root)
 	{
-		ImmutableArray<SyntaxNode> annotatedNodes = root.GetAnnotatedNodes(PredefinedAnnotations.GlobalBuiltIn_Kind).ToImmutableArray();
-		int length = annotatedNodes.Length;
-		
-		while (length > 0)
+		IEnumerator<SyntaxNode> annotatedNodes = root.GetAnnotatedNodes(PredefinedAnnotations.GlobalBuiltIn_Kind).GetEnumerator();
+
+		SyntaxNode? annotatedNode = null;
+
+		while (annotatedNodes.MoveNext())
 		{
-			SyntaxNode _annotatedNode = annotatedNodes[0];
-		
-			string _symbol = _annotatedNode.GetDataAnnotation(PredefinedAnnotations.GlobalBuiltIn_Kind) ?? string.Empty;
-
-			root = BuiltIns[_symbol](root, _annotatedNode);
-			annotatedNodes = root.GetAnnotatedNodes(PredefinedAnnotations.GlobalBuiltIn_Kind).ToImmutableArray();
-
-			if (annotatedNodes.Length == length)
+			if (annotatedNode != null && annotatedNode == annotatedNodes.Current)
+			{
 				Log.WarningLine("Built-in is not replaced! Avoiding an infinite loop!");
+				return root;
+			}
+			
+			annotatedNode = annotatedNodes.Current;
 
-			length--;
+			string _symbol = annotatedNode.GetDataAnnotation(PredefinedAnnotations.GlobalBuiltIn_Kind) ?? string.Empty;
+
+			root = BuiltIns[_symbol](root, annotatedNode);
+			annotatedNodes = root.GetAnnotatedNodes(PredefinedAnnotations.GlobalBuiltIn_Kind).GetEnumerator();
 		}
+		
 		return root;
 	}
 

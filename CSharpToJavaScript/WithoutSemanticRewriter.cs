@@ -608,7 +608,13 @@ internal class WithoutSemanticRewriter : CSharpSyntaxRewriter
 	{
 		return node.Right;
 	}
-
+	public override SyntaxNode? VisitPostfixUnaryExpression(PostfixUnaryExpressionSyntax node)
+	{
+		if (node.IsKind(SyntaxKind.SuppressNullableWarningExpression))
+			return node.Operand;
+		else
+			return base.VisitPostfixUnaryExpression(node);
+	}
 	public override SyntaxNode? VisitEnumDeclaration(EnumDeclarationSyntax node)
 	{
 		node = (EnumDeclarationSyntax)base.VisitEnumDeclaration(node)!;

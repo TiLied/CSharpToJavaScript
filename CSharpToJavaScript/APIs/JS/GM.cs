@@ -24,7 +24,7 @@ public partial class GM
 	/// <para><seealso href="https://wiki.greasespot.net/GM.deleteValue"> <em> See also on Greasemonkey Wiki</em> </seealso></para>
 	/// </remarks>
 	/// <param name="name">Property name to delete. See GM.setValue for details on what names are valid.</param>
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("deleteValue")]
 	public static void DeleteValue(string name)
 	{
 
@@ -37,7 +37,7 @@ public partial class GM
 	/// </remarks>
 	/// <param name="name">String The property name to get. See GM.setValue for details.</param>
 	/// <returns></returns>
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("getValue")]
 	public static Task<dynamic> GetValue(string name)
 	{
 		return new Task<dynamic>(() => { return 0; });
@@ -51,7 +51,7 @@ public partial class GM
 	/// </remarks>
 	/// <param name="name">String The unique (within this script) name for this value. Should be restricted to valid Javascript identifier characters.</param>
 	/// <param name="value">String, Integer or Boolean Any valid value of these types. Any other type may cause undefined behavior, including crashes.</param>
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("setValue")]
 	public static void SetValue(string name, dynamic value)
 	{
 
@@ -63,7 +63,7 @@ public partial class GM
 	/// <para><seealso href="https://wiki.greasespot.net/GM.listValues"> <em> See also on Greasemonkey Wiki</em> </seealso></para>
 	/// </remarks>
 	/// <returns></returns>
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("listValues")]
 	public static Task<List<dynamic>> ListValues()
 	{
 		return new Task<List<dynamic>>(() => { return new List<dynamic>(); });
@@ -77,7 +77,7 @@ public partial class GM
 	/// </remarks>
 	/// <param name="resourceName">String The name provided when the @resource was defined, follow that link for valid naming restrictions.</param>
 	/// <returns>A Promise, rejected on failure and resolved with a String URL on success. Treat the result as opaque string. It will work where you need a URL (for a link or style for CSS, for and img tag, or similar). </returns>
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("getResourceUrl")]
 	public static Task<string> GetResourceUrl(string resourceName)
 	{
 		return new Task<string>(() => { return "string url"; });
@@ -92,7 +92,7 @@ public partial class GM
 	/// <param name="title">String Optional. The title of the notification. If not provided, the title will be "Greasemonkey".</param>
 	/// <param name="image">String Optional. The URL for an image to display in the dialog. If not provided, the Greasemonkey logo will be used.</param>
 	/// <param name="onclick">Function Optional. Callback, triggered when the notification window is clicked.</param>
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("notification")]
 	public static void Notification(string text, string title = "", string image = "", Action? onclick = null)
 	{
 
@@ -105,7 +105,7 @@ public partial class GM
 	/// </remarks>
 	/// <param name="url">String The URL to navigate the new tab to.</param>
 	/// <param name="open_in_background">Boolean Optional: force tab to/to not open in a background tab. Default (unspecified) behavior honors Firefox configuration.</param>
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("openInTab")]
 	public static void OpenInTab(string url, bool open_in_background = false)
 	{
 
@@ -120,7 +120,7 @@ public partial class GM
 	/// <param name="caption">String The caption to display on the menu item.</param>
 	/// <param name="commandFunc">Function The function to call when this menu item is selected by the user.</param>
 	/// <param name="accessKey">    String A single character that can be used to select command when the menu is open. It should be a letter in the caption.</param>
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("registerMenuCommand")]
 	public static void RegisterMenuCommand(string caption, Action commandFunc, string accessKey)
 	{
 
@@ -132,7 +132,7 @@ public partial class GM
 	/// <para><seealso href="https://wiki.greasespot.net/GM.setClipboard"> <em> See also on Greasemonkey Wiki</em> </seealso></para>
 	/// </remarks>
 	/// <param name="text">String Any text.</param>
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("setClipboard")]
 	public static void SetClipboard(string text)
 	{
 
@@ -146,7 +146,7 @@ public partial class GM
 	/// <para><seealso href="https://wiki.greasespot.net/GM.xmlHttpRequest"> <em> See also on Greasemonkey Wiki</em> </seealso></para>
 	/// </remarks>
 	/// <param name="details"></param>
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("xmlHttpRequest")]
 	public static void XmlHttpRequest(object details)
 	{
 
@@ -158,39 +158,39 @@ public partial class GM
 	/// <remarks>
 	/// <para><seealso href="https://wiki.greasespot.net/GM.info"> <em> See also on Greasemonkey Wiki</em> </seealso></para>
 	/// </remarks>
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("info")]
 	public static class Info
 	{
 		/// <summary>
 		/// An object containing data about the currently running script. See more detail below.
 		/// </summary>
-		[To(ToAttribute.FirstCharToLowerCase)]
+		[Value("script")]
 		public static class Script
 		{
 			/// <summary>
 			/// Possibly empty string.
 			/// </summary>
-			[To(ToAttribute.FirstCharToLowerCase)]
+			[Value("description")]
 			public static string Description { get; set; } = string.Empty;
 			/// <summary>
 			/// Possibly empty array of strings.
 			/// </summary>
-			[To(ToAttribute.FirstCharToLowerCase)]
+			[Value("excludes")]
 			public static string[] Excludes { get; set; } = [];
 			/// <summary>
 			/// Possibly empty array of strings.
 			/// </summary>
-			[To(ToAttribute.FirstCharToLowerCase)]
+			[Value("includes")]
 			public static string[] Includes { get; set; } = [];
 			/// <summary>
 			/// Possibly empty array of strings.
 			/// </summary>
-			[To(ToAttribute.FirstCharToLowerCase)]
+			[Value("matches")]
 			public static string[] Matches { get; set; } = [];
 			/// <summary>
 			/// String.
 			/// </summary>
-			[To(ToAttribute.FirstCharToLowerCase)]
+			[Value("name")]
 			public static string Name { get; set; } = string.Empty;
 			/// <summary>
 			/// Possibly empty string.
@@ -201,7 +201,7 @@ public partial class GM
 			/// <summary>
 			/// An object keyed by resource name. Each value is an object with keys name and mimetype and url with string values.
 			/// </summary>
-			[To(ToAttribute.FirstCharToLowerCase)]
+			[Value("resources")]
 			public static object? Resources { get; set; } = null;
 			/// <summary>
 			/// String.
@@ -211,25 +211,25 @@ public partial class GM
 			/// <summary>
 			/// Possibly empty string.
 			/// </summary>
-			[To(ToAttribute.FirstCharToLowerCase)]
+			[Value("version")]
 			public static string Version { get; set; } = string.Empty;
 		}
 
 		/// <summary>
 		/// A string, the entire literal Metadata Block (without the delimiters) for the currently running script.
 		/// </summary>
-		[To(ToAttribute.FirstCharToLowerCase)]
+		[Value("scriptMetaStr")]
 		public static string ScriptMetaStr { get; set; } = string.Empty;
 
 		/// <summary>
 		/// The name of the user script engine handling this script's execution. The string Greasemonkey.
 		/// </summary>
-		[To(ToAttribute.FirstCharToLowerCase)]
+		[Value("scriptHandler")]
 		public static string ScriptHandler { get; set; } = string.Empty;
 		/// <summary>
 		/// The version of Greasemonkey, a string e.g. 4.0.
 		/// </summary>
-		[To(ToAttribute.FirstCharToLowerCase)]
+		[Value("version")]
 		public static string Version { get; set; } = string.Empty;
 	}
 }

@@ -23,212 +23,211 @@ public partial class Math : ObjectPrototype
 	/////<include file='Utils/include.xml' path='docs/Math/*'/>
 	/////<include file='Utils/include2.xml' path='docs/Math/*'/>
 	//test
-
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("abs")]
 	public static float Abs(float x) 
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("acos")]
 	public static float Acos(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("acosh")]
 	public static float Acosh(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("asin")]
 	public static float Asin(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("asinh")]
 	public static float Asinh(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("atan")]
 	public static float Atan(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("atanh")]
 	public static float Atanh(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("atan2")]
 	public static float Atan2(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("cbrt")]
 	public static float Cbrt(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("ceil")]
 	public static float Ceil(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("clz32")]
 	public static float Clz32(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("cos")]
 	public static float Cos(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("cosh")]
 	public static float Cosh(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("exp")]
 	public static float Exp(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("expm1")]
 	public static float Expm1(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("floor")]
 	public static int Floor(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("fround")]
 	public static float Fround(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("hypot")]
 	public static float Hypot(params float[] args)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("imul")]
 	public static float Imul(float x,float y)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("log")]
 	public static float Log(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("log1p")]
 	public static float Log1p(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("log10")]
 	public static float Log10(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("log2")]
 	public static float Log2(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("max")]
 	public static float Max(params float[] args)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("min")]
 	public static float Min(params float[] args)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("pow")]
 	public static float Pow(float base_, float exponent)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("random")]
 	public static float Random() 
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("round")]
 	public static float Round(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("sign")]
 	public static float Sign(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("sin")]
 	public static float Sin(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("sinh")]
 	public static float Sinh(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("sqrt")]
 	public static float Sqrt(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("tan")]
 	public static float Tan(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("tanh")]
 	public static float Tanh(float x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("trunc")]
 	public static int Trunc(float x)
 	{
 		throw new System.NotImplementedException();

@@ -9,15 +9,15 @@ namespace CSharpToJavaScript.APIs.JS.Ecma;
 [To(ToAttribute.Default)]
 public partial class WeakRef : WeakRefPrototype
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("prototype")]
 	public static WeakRefPrototype Prototype { get; } = new();
 	public WeakRef(dynamic target) { }
 }
-[To(ToAttribute.FirstCharToLowerCase)]
 public class WeakRefPrototype : FunctionPrototype 
 {
 	public WeakRefPrototype() { }
 
+	[Value("deref")]
 	public dynamic Deref() 
 	{
 		throw new System.NotImplementedException();

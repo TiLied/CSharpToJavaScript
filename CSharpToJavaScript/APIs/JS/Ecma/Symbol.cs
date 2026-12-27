@@ -22,32 +22,33 @@ public partial class Symbol : SymbolPrototype
 	//https://262.ecma-international.org/14.0/#sec-symbol.toprimitive
 	//https://262.ecma-international.org/14.0/#sec-symbol.tostringtag
 	//https://262.ecma-international.org/14.0/#sec-symbol.unscopables
-
-	[To(ToAttribute.FirstCharToLowerCase)]
+	
+	[Value("prototype")]
 	public SymbolPrototype Prototype { get; } = new();
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("for")]
 	public static Symbol For(string key) 
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("keyFor")]
 	public static string KeyFor(Symbol sym)
 	{
 		throw new System.NotImplementedException();
 	}
 }
-
-[To(ToAttribute.FirstCharToLowerCase)]
 public partial class SymbolPrototype : FunctionPrototype
 {
+	[Value("description")]
 	public string Description { get; } = string.Empty;
 	public SymbolPrototype() { }
+	[Value("toString")]
 	public string ToString(dynamic? radix = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("valueOf")]
 	public new Symbol ValueOf()
 	{
 		throw new System.NotImplementedException();

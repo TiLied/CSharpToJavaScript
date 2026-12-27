@@ -2,66 +2,63 @@
 #pragma warning disable CS1591
 
 using CSharpToJavaScript.Utils;
-using System;
-using System.Drawing;
 
 namespace CSharpToJavaScript.APIs.JS.Ecma;
 
 [To(ToAttribute.Default)]
 public partial class Atomics : ObjectPrototype
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("and")]
 	public dynamic And<T>(T typedArray, int index, dynamic value) where T : TypedArray<T> 
 	{
 		throw new System.NotImplementedException();
 	}
-
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("compareExchange")]
 	public dynamic CompareExchange<T>(T typedArray, int index, dynamic expectedValue, dynamic replacementValue) where T : TypedArray<T>
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("exchange")]
 	public dynamic Exchange<T>(T typedArray, int index, dynamic value) where T : TypedArray<T>
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
-	public bool IsLockFree(int size )
+	[Value("isLockFree")]
+	public bool IsLockFree(int size)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
-	public dynamic Load<T>(T typedArray,int index) where T : TypedArray<T>
+	[Value("load")]
+	public dynamic Load<T>(T typedArray, int index) where T : TypedArray<T>
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("or")]
 	public dynamic Or<T>(T typedArray, int index, dynamic value) where T : TypedArray<T>
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("store")]
 	public dynamic Store<T>(T typedArray, int index, dynamic value) where T : TypedArray<T>
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("sub")]
 	public dynamic Sub<T>(T typedArray, int index, dynamic value) where T : TypedArray<T>
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("wait")]
 	public string Wait<T>(T typedArray, int index, dynamic value, int wait = 0) where T : TypedArray<T>
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("notify")]
 	public int Notify<T>(T typedArray, int index, int count = 0) where T : TypedArray<T>
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("xor")]
 	public dynamic Xor<T>(T typedArray, int index, dynamic value) where T : TypedArray<T>
 	{
 		throw new System.NotImplementedException();

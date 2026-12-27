@@ -1,5 +1,4 @@
-﻿using Microsoft.CodeAnalysis;
-using System;
+﻿using System;
 
 namespace CSharpToJavaScript.Utils;
 
@@ -37,10 +36,10 @@ public class ImportAttribute : Attribute
 [AttributeUsage(AttributeTargets.All)]
 public class ValueAttribute : Attribute
 {
-	public string Value { get; init; }
+	private string _Value = string.Empty;
 	public ValueAttribute(string value)
 	{
-		Value = value;
+		_Value = value;
 	}
 }
 
@@ -49,8 +48,6 @@ public class ValueAttribute : Attribute
 /// </summary>
 /// <remarks>
 /// Default: do nothing.<br />
-/// ToLower: convert to lowercase.<br />
-/// FirstCharToLowerCase: convert the first char to lowercase.<br />
 /// None: convert to empty.<br />
 /// NoneWithLeadingDotRemoved: convert to empty with the leading dot removed.<br />
 /// NoneWithTrailingDotRemoved: convert to empty with the trailing dot removed.<br />
@@ -62,10 +59,8 @@ public class ToAttribute : Attribute
 	public const string NoneWithLeadingDotRemoved = "NoneWithLeadingDotRemoved";
 	public const string NoneWithTrailingDotRemoved = "NoneWithTrailingDotRemoved";
 	public const string Default = "Default";
-	public const string ToLower = "ToLower";
-	public const string FirstCharToLowerCase = "FirstCharToLowerCase";
 
-	public string To { get; init; } = string.Empty;
+	public string To { get; set; } = string.Empty;
 	public ToAttribute(string to)
 	{
 		To = to;
@@ -75,10 +70,6 @@ public class ToAttribute : Attribute
 	{
 		switch (To)
 		{
-			case ToLower:
-				return str.ToLower();
-			case FirstCharToLowerCase:
-				return str.FirstCharToLowerCase();
 			case NoneWithLeadingDotRemoved:
 			case NoneWithTrailingDotRemoved:
 			case None:
@@ -93,56 +84,56 @@ public class ToAttribute : Attribute
 /// <summary>
 /// Translates a method into a binary operator.
 /// </summary>
-[AttributeUsage(AttributeTargets.All)]
+[AttributeUsage(AttributeTargets.Method)]
 public class BinaryAttribute : Attribute
 {
-	public string Value { get; init; }
+	private string _Value = string.Empty;
 	public BinaryAttribute(string value)
 	{
-		Value = value;
+		_Value = value;
 	}
 }
 /// <summary>
 /// Translates a method into a binary operator. Generic as a second argument.
 /// </summary>
-[AttributeUsage(AttributeTargets.All)]
+[AttributeUsage(AttributeTargets.Method)]
 public class GenericBinaryAttribute : Attribute
 {
-	public string Value { get; init; }
+	private string _Value = string.Empty;
 	public GenericBinaryAttribute(string value)
 	{
-		Value = value;
+		_Value = value;
 	}
 }
 /// <summary>
 /// Translates a method into an unary operator.
 /// </summary>
-[AttributeUsage(AttributeTargets.All)]
+[AttributeUsage(AttributeTargets.Method)]
 public class UnaryAttribute : Attribute
 {
-	public string Value { get; init; }
+	private string _Value = string.Empty;
 	public UnaryAttribute(string value)
 	{
-		Value = value;
+		_Value = value;
 	}
 }
 
 /// <summary>
 /// Translates a method into an unary operator. Generic as an argument
 /// </summary>
-[AttributeUsage(AttributeTargets.All)]
+[AttributeUsage(AttributeTargets.Method)]
 public class GenericUnaryAttribute : Attribute
 {
-	public string Value { get; init; }
+	private string _Value = string.Empty;
 	public GenericUnaryAttribute(string value)
 	{
-		Value = value;
+		_Value = value;
 	}
 }
 /// <summary>
 /// Translates a class into a JS object.
 /// </summary>
-[AttributeUsage(AttributeTargets.All)]
+[AttributeUsage(AttributeTargets.Class)]
 public class ToObjectAttribute : Attribute { }
 
 /// <summary>

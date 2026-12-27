@@ -10,67 +10,67 @@ namespace CSharpToJavaScript.APIs.JS.Ecma;
 [To(ToAttribute.Default)]
 public partial class Reflect
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("apply")]
 	public static dynamic Apply(dynamic target,dynamic thisArgument,Array argumentsList) 
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("construct")]
 	public static dynamic Construct(dynamic target, Array argumentsList, dynamic? newTarget = null)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("defineProperty")]
 	public static bool DefineProperty(dynamic target, string propertyKey, dynamic attributes)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("deleteProperty")]
 	public static bool DeleteProperty(dynamic target, string propertyKey)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("get")]
 	public static dynamic Get(dynamic target, string propertyKey, dynamic? receiver = null)
 	{
 		throw new System.NotImplementedException();
-	}	
-	[To(ToAttribute.FirstCharToLowerCase)]
+	}
+	[Value("getOwnPropertyDescriptor")]
 	public static dynamic? GetOwnPropertyDescriptor(dynamic target, string propertyKey)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("getPrototypeOf")]
 	public static dynamic? GetPrototypeOf(dynamic target)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("has")]
 	public static bool Has(dynamic target, string propertyKey)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("isExtensible")]
 	public static bool IsExtensible(dynamic target)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("ownKeys")]
 	public static List<dynamic> OwnKeys(dynamic target)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("preventExtensions")]
 	public static bool PreventExtensions(dynamic target)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("set")]
 	public static bool Set(dynamic target, string propertyKey, dynamic V, dynamic? receiver = null)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("setPrototypeOf")]
 	public static bool SetPrototypeOf(dynamic target, dynamic proto)
 	{
 		throw new System.NotImplementedException();

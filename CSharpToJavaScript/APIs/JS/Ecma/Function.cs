@@ -11,15 +11,15 @@ namespace CSharpToJavaScript.APIs.JS.Ecma;
 [To(ToAttribute.Default)]
 public partial class Function : FunctionPrototype
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("length")]
 	public int Length { get; } = 1;
 	public int length { get; } = 1;
-	
-	[To(ToAttribute.FirstCharToLowerCase)]
+
+	[Value("name")]
 	public string Name { get; } = string.Empty;
 	public string name { get; } = string.Empty;
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("prototype")]
 	public static FunctionPrototype Prototype { get; } = new();
 	public static FunctionPrototype prototype { get; } = new();
 
@@ -29,17 +29,19 @@ public partial class Function : FunctionPrototype
 	public Function(string parameterArgs, string bodyArg) {	}
 }
 
-[To(ToAttribute.FirstCharToLowerCase)]
 public partial class FunctionPrototype : ObjectPrototype
 {
 	public FunctionPrototype() { }
 
+	[Value("apply")]
 	public static dynamic Apply(dynamic thisArg, dynamic argArray) { throw new System.NotImplementedException(); }
 	public static dynamic apply(dynamic thisArg, dynamic argArray) { throw new System.NotImplementedException(); }
 
+	[Value("bind")]
 	public static dynamic Bind(dynamic thisArg, params dynamic[] args) { throw new System.NotImplementedException(); }
 	public static dynamic bind(dynamic thisArg, params dynamic[] args) { throw new System.NotImplementedException(); }
 
+	[Value("call")]
 	public static dynamic Call(dynamic thisArg, params dynamic[] args) { throw new System.NotImplementedException(); }
 	public static dynamic call(dynamic thisArg, params dynamic[] args) { throw new System.NotImplementedException(); }
 

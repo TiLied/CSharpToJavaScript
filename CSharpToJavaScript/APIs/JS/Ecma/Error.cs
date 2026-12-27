@@ -11,7 +11,7 @@ namespace CSharpToJavaScript.APIs.JS.Ecma;
 [To(ToAttribute.Default)]
 public class Error : ErrorPrototype
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("prototype")]
 	public static ErrorPrototype Prototype { get; } = new();
 
 	[To(ToAttribute.Default)]
@@ -21,12 +21,14 @@ public class Error : ErrorPrototype
 	}
 }
 
-[To(ToAttribute.FirstCharToLowerCase)]
 public class ErrorPrototype : FunctionPrototype
 {
+	[Value("message")]
 	public string Message { get; set; } = string.Empty;
+	[Value("name")]
 	public string Name { get; set; } = "Error";
 	public ErrorPrototype() { }
+	[Value("toString")]
 	public new string ToString()
 	{
 		throw new NotImplementedException();
@@ -81,7 +83,7 @@ public class URIError : Error
 [To(ToAttribute.Default)]
 public class AggregateError : AggregateErrorPrototype
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("prototype")]
 	public static AggregateErrorPrototype Prototype { get; } = new();
 
 	[To(ToAttribute.Default)]
@@ -92,7 +94,9 @@ public class AggregateError : AggregateErrorPrototype
 }
 public class AggregateErrorPrototype
 {
+	[Value("message")]
 	public string Message { get; set; } = string.Empty;
+	[Value("name")]
 	public string Name { get; set; } = "AggregateError";
 	public AggregateErrorPrototype() { }
 }

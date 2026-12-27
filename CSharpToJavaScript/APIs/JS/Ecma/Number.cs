@@ -17,7 +17,7 @@ public partial class Number : NumberPrototype
 	public static implicit operator double(Number value) { return new Number { Value = value }; }
 	public static implicit operator int(Number value) { return new Number { Value = value }; }
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("prototype")]
 	public static NumberPrototype Prototype { get; } = new();
 
 	public const double EPSILON = 2.2204460492503130808472633361816E-16;
@@ -33,49 +33,51 @@ public partial class Number : NumberPrototype
 	public Number(double value) { }
 	public Number(int value) { }
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("isFinite")]
 	public bool IsFinite(double number) 
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("isInteger")]
 	public bool IsInteger(double number)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("isNaN")]
 	public bool IsNaN(double number)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("isSafeInteger")]
 	public bool IsSafeInteger(double number)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("parseFloat")]
 	public float ParseFloat(string str)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("parseInt")]
 	public int ParseInt(string str, dynamic radix)
 	{
 		throw new System.NotImplementedException();
 	}
 }
-[To(ToAttribute.FirstCharToLowerCase)]
+
 public class NumberPrototype : FunctionPrototype
 {
+	[Value("toExponential")]
 	public string ToExponential(dynamic fractionDigits) 
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("toFixed")]
 	public string ToFixed(dynamic fractionDigits)
 	{
 		throw new System.NotImplementedException();
@@ -85,14 +87,17 @@ public class NumberPrototype : FunctionPrototype
 	{
 		throw new System.NotImplementedException();
 	}*/
+	[Value("toPrecision")]
 	public string ToPrecision(dynamic precision)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("toString")]
 	public string ToString(dynamic? radix = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("valueOf")]
 	public new float ValueOf()
 	{
 		throw new System.NotImplementedException();

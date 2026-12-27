@@ -10,56 +10,58 @@ namespace CSharpToJavaScript.APIs.JS.Ecma;
 [To(ToAttribute.Default)]
 public partial class Promise : PromisePrototype
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("prototype")]
 	public static PromisePrototype Prototype { get; } = new();
 	public Promise(Action executor) { }
 	public Promise(Func<Action, Action> executor) { }
-	
-	[To(ToAttribute.FirstCharToLowerCase)]
+
+	[Value("all")]
 	public static Promise All(Array iterable) 
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("allSettled")]
 	public static Promise AllSettled(Array iterable)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("any")]
 	public static Promise Any(Array iterable)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("race")]
 	public static Promise Race(Array iterable)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("reject")]
 	public static Promise Reject(dynamic r)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("resolve")]
 	public static Promise Resolve(dynamic x)
 	{
 		throw new System.NotImplementedException();
 	}
 }
 
-[To(ToAttribute.FirstCharToLowerCase)]
 public class PromisePrototype : FunctionPrototype
 {
 	public PromisePrototype() { }
 
+	[Value("catch")]
 	public Promise Catch(Action onRejected)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("finally")]
 	public Promise Finally(Action onFinally)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("then")]
 	public Promise Then(Action onFulfilled, Action? onRejected = null)
 	{
 		throw new System.NotImplementedException();

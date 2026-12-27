@@ -5,14 +5,16 @@ using CSharpToJavaScript.Utils;
 
 namespace CSharpToJavaScript.APIs.JS.Ecma;
 
-[To(ToAttribute.FirstCharToLowerCase)]
+[Value("globalObject")]
 //https://262.ecma-international.org/14.0/#sec-global-object
 public partial class GlobalObject
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("globalThis")]
 	public partial class GlobalThis : GlobalObject
 	{
+		[Value("window")]
 		public static Window Window { get; } = new();
+		[Value("console")]
 		public static console Console { get; } = new();
 
 
@@ -172,62 +174,62 @@ public partial class GlobalObject
 		public static dynamic Value { get; } = string.Empty;
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("undefined")]
 	public class Undefined
 	{
 		[To(ToAttribute.NoneWithLeadingDotRemoved)]
 		public static dynamic Value { get; } = string.Empty;
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("eval")]
 	public static dynamic Eval(string x)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("isFinite")]
 	public static bool IsFinite(float number)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("isNaN")]
 	public static bool IsNaN(float number)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("parseFloat")]
 	public static float ParseFloat(string str)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("parseInt")]
 	public static int ParseInt(string str, int? radix = null)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("decodeURI")]
 	public static string DecodeURI(string encodedURI)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("decodeURIComponent")]
 	public static string DecodeURIComponent(string encodedURIComponent)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("encodeURI")]
 	public static string EncodeURI(string uri)
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("encodeURIComponent")]
 	public static string EncodeURIComponent(string uriComponent)
 	{
 		throw new System.NotImplementedException();
@@ -235,12 +237,12 @@ public partial class GlobalObject
 
 
 	//https://262.ecma-international.org/5.1/index.html#sec-B.2
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("escape")]
 	public static string Escape(string str)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("unescape")]
 	public static string Unescape(string str)
 	{
 		throw new System.NotImplementedException();

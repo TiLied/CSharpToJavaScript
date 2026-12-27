@@ -4,9 +4,9 @@ using System;
 
 namespace CSharpToJavaScript.APIs.JS;
 
-[To(ToAttribute.FirstCharToLowerCase)]
 public partial class CustomElementRegistry
 {
+	[Value("define")]
 	[GenericAsArgument]
 	public GlobalObject.Undefined Define<C>(string name) { throw new NotImplementedException(); }
 }

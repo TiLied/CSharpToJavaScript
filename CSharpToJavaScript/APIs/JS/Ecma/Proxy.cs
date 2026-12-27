@@ -12,11 +12,11 @@ namespace CSharpToJavaScript.APIs.JS.Ecma;
 [To(ToAttribute.Default)]
 public partial class Proxy : FunctionPrototype
 {
-	public Proxy(dynamic target, dynamic handler ) 
+	public Proxy(dynamic target, dynamic handler)
 	{
-		
+
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("revocable")]
 	public static dynamic Revocable(dynamic target, dynamic handler)
 	{
 		throw new System.NotImplementedException();

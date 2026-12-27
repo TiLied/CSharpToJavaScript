@@ -11,18 +11,22 @@ namespace CSharpToJavaScript.APIs.JS.Ecma;
 [To(ToAttribute.Default)]
 public partial class FinalizationRegistry : FinalizationRegistryPrototype
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("prototype")]
 	public static FinalizationRegistryPrototype Prototype { get; } = new();
 	public FinalizationRegistry(Action cleanupCallback) { }
 }
-[To(ToAttribute.FirstCharToLowerCase)]
+
 public class FinalizationRegistryPrototype : FunctionPrototype 
 {
 	public FinalizationRegistryPrototype() { }
-	public GlobalObject.Undefined Register(dynamic target, dynamic heldValue, dynamic? unregisterToken = null) 
+
+	[Value("register")]
+	public GlobalObject.Undefined Register(dynamic target, dynamic heldValue, dynamic? unregisterToken = null)
 	{
 		throw new System.NotImplementedException();
 	}
+
+	[Value("unregister")]
 	public bool Unregister(dynamic unregisterToken)
 	{
 		throw new System.NotImplementedException();

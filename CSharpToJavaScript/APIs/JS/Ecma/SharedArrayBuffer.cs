@@ -8,16 +8,18 @@ namespace CSharpToJavaScript.APIs.JS.Ecma;
 [To(ToAttribute.Default)]
 public partial class SharedArrayBuffer : SharedArrayBufferPrototype
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("prototype")]
 	public static SharedArrayBufferPrototype Prototype { get; } = new();
 	public SharedArrayBuffer(int length) { }
 
 }
-[To(ToAttribute.FirstCharToLowerCase)]
-public class SharedArrayBufferPrototype : FunctionPrototype 
+public class SharedArrayBufferPrototype : FunctionPrototype
 {
+	[Value("byteLength")]
 	public int ByteLength { get; } = 0;
 	public SharedArrayBufferPrototype() { }
+
+	[Value("slice")]
 	public SharedArrayBuffer Slice(int start = 0, int end = 0)
 	{
 		throw new System.NotImplementedException();

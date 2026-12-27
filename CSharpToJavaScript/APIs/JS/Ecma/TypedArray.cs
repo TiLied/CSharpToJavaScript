@@ -11,151 +11,186 @@ namespace CSharpToJavaScript.APIs.JS.Ecma;
 [To(ToAttribute.Default)]
 public partial class TypedArray<T> : TypedArrayPrototype<T>
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("prototype")]
 	public static TypedArrayPrototype<T> Prototype { get; } = new();
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("from")]
 	public static T From(dynamic source, Action<dynamic>? mapfn = null, dynamic? thisArg = null) 
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("of")]
 	public static T Of(params dynamic[] items)
 	{
 		throw new System.NotImplementedException();
 	}
 }
-[To(ToAttribute.FirstCharToLowerCase)]
 public partial class TypedArrayPrototype<T> : FunctionPrototype
 {
+	[Value("buffer")]
 	public ArrayBuffer? Buffer { get; set; } = null;
+	[Value("byteLength")]
 	public int ByteLength { get; set; } = 0;
+	[Value("byteOffset")]
 	public int ByteOffset { get; set; } = 0;
+	[Value("length")]
 	public int Length { get; set; } = 0;
 	public TypedArrayPrototype() { }
 
+	[Value("at")]
 	public dynamic? At(int index)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("copyWithin")]
 	public T CopyWithin(int target, int start, int end = 0)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("entries")]
 	public List<dynamic> Entries()
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("every")]
 	public bool Every(Action callbackfn, dynamic? thisArg = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("fill")]
 	public T Fill(dynamic value, int start = 0, int end = 0)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("filter")]
 	public T Filter(Action callbackfn, dynamic? thisArg = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("find")]
 	public dynamic? Find(Action predicate, dynamic? thisArg = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("findIndex")]
 	public int FindIndex(Action predicate, dynamic? thisArg = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("findLast")]
 	public dynamic? FindLast(Action predicate, dynamic? thisArg = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("findLastIndex")]
 	public int FindLastIndex(Action predicate, dynamic? thisArg = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("forEach")]
 	public GlobalObject.Undefined ForEach(Action callbackfn, dynamic? thisArg = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("includes")]
 	public bool Includes(dynamic searchElement, int fromIndex = 0)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("indexOf")]
 	public int IndexOf(dynamic searchElement, int fromIndex = 0)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("join")]
 	public string Join(string separator = ",")
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("keys")]
 	public List<dynamic> Keys()
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("lastIndexOf")]
 	public int LastIndexOf(dynamic searchElement, int fromIndex = 0)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("map")]
 	public T Map(Action callbackfn, dynamic? thisArg = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("reduce")]
 	public dynamic Reduce(Action callbackfn, dynamic? initialValue = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("reduceRight")]
 	public dynamic ReduceRight(Action callbackfn, dynamic? initialValue = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("reverse")]
 	public T Reverse()
 	{
 		throw new System.NotImplementedException();
 	}
 	//TODO? make generic?
+
+	[Value("set")]
 	public GlobalObject.Undefined Set(dynamic source, int offset = 0)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("slice")]
 	public T Slice(int start = 0, int end = 0)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("some")]
 	public bool Some(Action callbackfn, dynamic? thisArg = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("sort")]
 	public T Sort(Action comparefn)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("subArray")]
 	public T SubArray(int begin = 0, int end = 0)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("toLocaleString")]
 	public new string ToLocaleString(dynamic? reserved1 = null, dynamic? reserved2 = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("toReversed")]
 	public T ToReversed()
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("toSorted")]
 	public T ToSorted(Action comparefn)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("toString")]
 	public new string ToString()
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("values")]
 	public List<dynamic> Values()
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("with")]
 	public T With(int index, dynamic value)
 	{
 		throw new System.NotImplementedException();

@@ -11,22 +11,22 @@ namespace CSharpToJavaScript.APIs.JS.Ecma;
 [To(ToAttribute.Default)]
 public partial class JSON : ObjectPrototype
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("parse")]
 	public static dynamic? Parse(string text, Func<dynamic, dynamic, dynamic>? reviver = null)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("parse")]
 	public static T? Parse<T>(string text, Func<dynamic, dynamic, dynamic>? reviver = null)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("stringify")]
 	public static string? Stringify(dynamic value, Func<dynamic, dynamic, dynamic>? replacer = null, string space = "")
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("stringify")]
 	public static string? Stringify<T>(T value, Func<dynamic, dynamic, dynamic>? replacer = null, string space = "")
 	{
 		throw new System.NotImplementedException();

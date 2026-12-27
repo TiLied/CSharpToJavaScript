@@ -11,18 +11,18 @@ namespace CSharpToJavaScript.APIs.JS.Ecma;
 [To(ToAttribute.Default)]
 public partial class Iterator : ObjectPrototype
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
-	public IteratorResult Next() 
+	[Value("next")]
+	public IteratorResult<T> Next<T>() 
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
-	public IteratorResult Return(dynamic value)
+	[Value("return")]
+	public IteratorResult<T> Return<T>(dynamic value)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
-	public IteratorResult Throw(dynamic exception)
+	[Value("throw")]
+	public IteratorResult<T> Throw<T>(dynamic exception)
 	{
 		throw new System.NotImplementedException();
 	}
@@ -31,28 +31,28 @@ public partial class Iterator : ObjectPrototype
 [To(ToAttribute.Default)]
 public partial class AsyncIterator : ObjectPrototype
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
-	public IteratorResult Next()
+	[Value("next")]
+	public IteratorResult<T> Next<T>()
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
-	public IteratorResult Return(dynamic value)
+	[Value("return")]
+	public IteratorResult<T> Return<T>(dynamic value)
 	{
 		throw new System.NotImplementedException();
 	}
-	[To(ToAttribute.FirstCharToLowerCase)]
-	public IteratorResult Throw(dynamic exception)
+	[Value("throw")]
+	public IteratorResult<T> Throw<T>(dynamic exception)
 	{
 		throw new System.NotImplementedException();
 	}
 }
 
 [To(ToAttribute.None)]
-public class IteratorResult 
+public class IteratorResult<T>
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("done")]
 	public bool Done { get; set; } = true;
-	[To(ToAttribute.FirstCharToLowerCase)]
-	public dynamic? Value { get; set; } = null;
+	[Value("value")]
+	public T? Value { get; set; } = default(T);
 }

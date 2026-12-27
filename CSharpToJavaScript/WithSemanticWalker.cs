@@ -609,12 +609,8 @@ internal class WithSemanticWalker : CSharpSyntaxWalker
 	}
 	private void VisitSimpleName(SimpleNameSyntax identifier, ISymbol? symbol)
 	{
-		ISymbol? oldSymbol = symbol;
-
 		if (symbol != null)
 		{
-		CheckParentAttributes:
-
 			ImmutableArray<AttributeData> _attributeData = symbol.GetAttributes();
 			for (int i = 0; i < _attributeData.Length; i++)
 			{
@@ -622,7 +618,7 @@ internal class WithSemanticWalker : CSharpSyntaxWalker
 				{
 					if (_attributeData[i].AttributeClass!.Name == nameof(ValueAttribute))
 					{
-						string _v = _attributeData[i].ConstructorArguments[0].Value.ToString();
+						string _v = _attributeData[i].ConstructorArguments[0].Value!.ToString()!;
 
 						ReplaceNodes.Add(identifier, SyntaxFactory.IdentifierName(_v).WithLeadingTrivia(identifier.Identifier.LeadingTrivia).WithTrailingTrivia(identifier.Identifier.TrailingTrivia));
 						return;
@@ -630,7 +626,7 @@ internal class WithSemanticWalker : CSharpSyntaxWalker
 
 					if (_attributeData[i].AttributeClass!.Name == nameof(ToAttribute))
 					{
-						ToAttribute _toAttr = new(_attributeData[i].ConstructorArguments[0].Value.ToString());
+						ToAttribute _toAttr = new(_attributeData[i].ConstructorArguments[0].Value!.ToString()!);
 
 						if (_toAttr.To == ToAttribute.NoneWithLeadingDotRemoved)
 						{
@@ -680,14 +676,7 @@ internal class WithSemanticWalker : CSharpSyntaxWalker
 					}
 				}
 			}
-			if (symbol.ContainingType != null)
-			{
-				symbol = symbol.ContainingType;
-				goto CheckParentAttributes;
-			}
 		}
-
-		symbol = oldSymbol;
 
 		if (_Options.CustomCSNamesToJS.TryGetValue(identifier.Identifier.Text, out string? _value))
 		{

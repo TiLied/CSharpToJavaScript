@@ -12,23 +12,25 @@ public partial class Boolean : BooleanPrototype
 
 	public static implicit operator Boolean(bool value) { return new Boolean(value) { Value = value }; }
 	public static implicit operator bool(Boolean value) { return new Boolean(value) { Value = value }; }
-
-	[To(ToAttribute.FirstCharToLowerCase)]
+	
+	[Value("prototype")]
 	public static BooleanPrototype Prototype { get; } = new();
 
 	public Boolean(dynamic value) { }
 }
-[To(ToAttribute.FirstCharToLowerCase)]
+[Value("booleanPrototype")]
 public partial class BooleanPrototype : FunctionPrototype
 {
 
-	public BooleanPrototype() { }
+	//public BooleanPrototype() { }
 
+	[Value("toString")]
 	public new string ToString()
 	{
 		throw new System.NotImplementedException();
 	}
 
+	[Value("valueOf")]
 	public new bool ValueOf()
 	{
 		throw new System.NotImplementedException();

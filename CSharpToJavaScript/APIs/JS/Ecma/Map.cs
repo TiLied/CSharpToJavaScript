@@ -19,49 +19,58 @@ namespace CSharpToJavaScript.APIs.JS.Ecma;
 [To(ToAttribute.Default)]
 public partial class Map : MapPrototype
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("prototype")]
 	public static MapPrototype Prototype { get; } = new();
 	public Map(Array? iterable = default) { }
 
 }
-[To(ToAttribute.FirstCharToLowerCase)]
 public class MapPrototype : FunctionPrototype
 {
+	[Value("size")]
 	public int Size { get; } = 0;
 	public MapPrototype() { }
 
+	[Value("clear")]
 	public GlobalObject.Undefined Clear()
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("delete")]
 	public bool Delete(dynamic key)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("entries")]
 	public List<dynamic> Entries()
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("forEach")]
 	public GlobalObject.Undefined ForEach(Action callbackfn, dynamic? thisArg = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("get")]
 	public dynamic? Get(dynamic key)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("has")]
 	public bool Has(dynamic key)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("keys")]
 	public List<dynamic> Keys()
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("set")]
 	public Map Set(dynamic key, dynamic value)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("values")]
 	public List<dynamic> Values()
 	{
 		throw new System.NotImplementedException();
@@ -70,48 +79,57 @@ public class MapPrototype : FunctionPrototype
 
 public partial class Map<K, V> : Map
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
-	public static MapPrototype<K, V> Prototype { get; } = new();
+	[Value("prototype")]
+	public static new MapPrototype<K, V> Prototype { get; } = new();
 	public Map(Array? iterable = default) { }
 }
-[To(ToAttribute.FirstCharToLowerCase)]
 public class MapPrototype<K, V> : FunctionPrototype
 {
+	[Value("size")]
 	public int Size { get; } = 0;
 	public MapPrototype() { }
 
+	[Value("clear")]
 	public GlobalObject.Undefined Clear()
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("delete")]
 	public bool Delete(K key)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("entries")]
 	public List<dynamic> Entries()
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("forEach")]
 	public GlobalObject.Undefined ForEach(Action callbackfn, dynamic? thisArg = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("get")]
 	public V? Get(K key)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("has")]
 	public bool Has(K key)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("keys")]
 	public List<K> Keys()
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("set")]
 	public Map Set(K key, V value)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("values")]
 	public List<V> Values()
 	{
 		throw new System.NotImplementedException();

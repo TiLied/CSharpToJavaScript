@@ -9,22 +9,22 @@ namespace CSharpToJavaScript.APIs.JS.Ecma;
 [To(ToAttribute.Default)]
 public class BigInt : BigIntPrototype
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("prototype")]
 	public static BigIntPrototype Prototype { get; } = new();
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("asIntN")]
 	public BigInt AsIntN(Number bits, BigInt bigint) 
 	{
 		throw new System.NotImplementedException();
 	}
 
-	[To(ToAttribute.FirstCharToLowerCase)]
-	public BigInt AasUintN(Number bits, BigInt bigint)
+	[Value("asUintN")]
+	public BigInt AsUintN(Number bits, BigInt bigint)
 	{
 		throw new System.NotImplementedException();
 	}
 }
-[To(ToAttribute.FirstCharToLowerCase)]
+[Value("bigIntPrototype")]
 public class BigIntPrototype : FunctionPrototype
 {
 	public BigIntPrototype() { }
@@ -34,10 +34,12 @@ public class BigIntPrototype : FunctionPrototype
 	{
 		throw new System.NotImplementedException();
 	}*/
+	[Value("toString")]
 	public string ToString(Number? radix = null)
 	{
 		throw new System.NotImplementedException();
 	}
+	[Value("valueOf")]
 	public new BigInt ValueOf()
 	{
 		throw new System.NotImplementedException();

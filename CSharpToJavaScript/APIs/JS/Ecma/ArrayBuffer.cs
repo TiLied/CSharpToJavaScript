@@ -9,22 +9,24 @@ namespace CSharpToJavaScript.APIs.JS.Ecma;
 [To(ToAttribute.Default)]
 public partial class ArrayBuffer : ArrayBufferPrototype
 {
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("prototype")]
 	public static ArrayBufferPrototype Prototype { get; } = new();
 	public ArrayBuffer(int length) { }
 
-	[To(ToAttribute.FirstCharToLowerCase)]
+	[Value("isView")]
 	public static bool IsView(Object arg)
 	{
 		throw new System.NotImplementedException();
 	}
 }
 
-[To(ToAttribute.FirstCharToLowerCase)]
+[Value("arrayBufferPrototype")]
 public class ArrayBufferPrototype : FunctionPrototype
 {
+	[Value("byteLength")]
 	public int ByteLength { get; } = 0;
 	public ArrayBufferPrototype() { }
+	[Value("slice")]
 	public ArrayBuffer Slice(int start = 0, int end = 0)
 	{
 		throw new System.NotImplementedException();

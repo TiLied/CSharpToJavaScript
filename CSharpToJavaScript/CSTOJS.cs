@@ -49,11 +49,7 @@ public static class CSTOJS
 
 		trees[0] = AddGlobalUsings(trees[0]).WithFilePath(files[0].FileName);
 		
-		CSharpCompilation compilation = CSharpCompilation
-			.Create("HelloWorld")
-			.AddReferences(references)
-			.AddSyntaxTrees(trees);
-
+		CSharpCompilation compilation = CSharpCompilation.Create("HelloWorld", trees, references, new(OutputKind.ConsoleApplication, nullableContextOptions: NullableContextOptions.Enable));
 
 		Dictionary<string, List<string>> exportedClasses = new();
 

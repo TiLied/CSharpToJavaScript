@@ -30,8 +30,6 @@ public static class Log
 
 	static Log()
 	{
-		Trace.Listeners.Add(new ConsoleTraceListener());
-
 		//https://learn.microsoft.com/en-us/dotnet/api/system.console.foregroundcolor?view=net-9.0
 		if (OperatingSystem.IsAndroid() || OperatingSystem.IsBrowser() || OperatingSystem.IsIOS() || OperatingSystem.IsTvOS())
 			_SupportedOS = false;
@@ -46,8 +44,8 @@ public static class Log
 		if (DisableConsoleOutput == true)
 			return;
 
-		Trace.Write($"{DateTime.UtcNow.ToString("hh:mm:ss.fff")}: ");
-		Trace.WriteLine($"{message}");
+		Console.Write($"{DateTime.UtcNow.ToString("hh:mm:ss.fff")}: ");
+		Console.WriteLine($"{message}");
 	}
 	
 	/// <summary>
@@ -58,16 +56,16 @@ public static class Log
 	{
 		if (DisableConsoleOutput == true)
 			return;
-
-		Trace.Write($"{DateTime.UtcNow.ToString("hh:mm:ss.fff")}: ");
+		
+		Console.Write($"{DateTime.UtcNow.ToString("hh:mm:ss.fff")}: ");
 
 		if (_SupportedOS && DisableConsoleColors == false)
 			Console.ForegroundColor = ConsoleColor.Green;
-		Trace.Write("Info: ");
+		Console.Write("Info: ");
 		if (_SupportedOS && DisableConsoleColors == false)
 			Console.ResetColor();
 
-		Trace.WriteLine($"\t{message}");
+		Console.WriteLine($"\t{message}");
 	}
 	
 	/// <summary>
@@ -82,20 +80,20 @@ public static class Log
 		if (DisableConsoleOutput == true)
 			return;
 
-		Trace.Write($"{DateTime.UtcNow.ToString("hh:mm:ss.fff")}: ");
+		Console.Write($"{DateTime.UtcNow.ToString("hh:mm:ss.fff")}: ");
 
 		if (_SupportedOS && DisableConsoleColors == false)
 			Console.ForegroundColor = ConsoleColor.Cyan;
 
-		Trace.WriteLine($"({line}){Path.GetFileName(file?.Replace("\\", "/"))}.{member}:");
+		Console.WriteLine($"({line}){Path.GetFileName(file?.Replace("\\", "/"))}.{member}:");
 
 		if (_SupportedOS && DisableConsoleColors == false)
 			Console.ForegroundColor = ConsoleColor.Yellow;
-		Trace.Write("\tWarning: ");
+		Console.Write("\tWarning: ");
 		if (_SupportedOS && DisableConsoleColors == false)
 			Console.ResetColor();
 
-		Trace.WriteLine($"{message}");
+		Console.WriteLine($"{message}");
 	}
 
 	/// <summary>
@@ -110,24 +108,24 @@ public static class Log
 		if (DisableConsoleOutput == true)
 			return;
 
-		Trace.Write($"{DateTime.UtcNow.ToString("hh:mm:ss.fff")}: ");
+		Console.Write($"{DateTime.UtcNow.ToString("hh:mm:ss.fff")}: ");
 
 		if (_SupportedOS && DisableConsoleColors == false)
 			Console.ForegroundColor = ConsoleColor.Cyan;
 
 		string lineInfo = $"({line}){Path.GetFileName(file?.Replace("\\", "/"))}.{member}:";
 
-		Trace.WriteLine(lineInfo);
+		Console.WriteLine(lineInfo);
 
 		if (_SupportedOS && DisableConsoleColors == false)
 			Console.ForegroundColor = ConsoleColor.Red;
-		Trace.Write("\tERROR: ");
+		Console.Write("\tERROR: ");
 		if (_SupportedOS && DisableConsoleColors == false)
 			Console.ResetColor();
 
 		Debug.Assert(false, $"{lineInfo} \tMessage: {message}");
 
-		Trace.WriteLine($"{message}");
+		Console.WriteLine($"{message}");
 	}
 }
 

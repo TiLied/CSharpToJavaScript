@@ -280,25 +280,27 @@ public class CSTOJSOptions
 	/// </summary>
 	public void Print()
 	{
-		Log.InfoLine($"Debug: {Debug}");
-		Log.InfoLine($"DisableDiagnostics: {DisableDiagnostics}");
-		Log.InfoLine($"UseVarOverLet: {UseVarOverLet}");
-		Log.InfoLine($"KeepBraceOnTheSameLine: {KeepBraceOnTheSameLine}");
-		Log.InfoLine($"NormalizeWhitespace: {NormalizeWhitespace}");
-		Log.InfoLine($"MakePropertiesEnumerable: {MakePropertiesEnumerable}");
-		Log.InfoLine($"DisableTranslation: {DisableTranslation}");
-		Log.InfoLine($"DisableNameOfProcessing: {DisableNameOfProcessing}");
+		Log.InfoLine("Options:");
+		Log.WriteLine($"Debug: {Debug}");
+		Log.WriteLine($"DisableDiagnostics: {DisableDiagnostics}");
+		Log.WriteLine($"UseVarOverLet: {UseVarOverLet}");
+		Log.WriteLine($"KeepBraceOnTheSameLine: {KeepBraceOnTheSameLine}");
+		Log.WriteLine($"NormalizeWhitespace: {NormalizeWhitespace}");
+		Log.WriteLine($"MakePropertiesEnumerable: {MakePropertiesEnumerable}");
+		Log.WriteLine($"DisableTranslation: {DisableTranslation}");
+		Log.WriteLine($"DisableNameOfProcessing: {DisableNameOfProcessing}");
 
-		Log.InfoLine($"EnableModules: {EnableModules}");
+		Log.WriteLine($"EnableModules: {EnableModules}");
 
-		Log.InfoLine($"CustomPathToDLLs: {CustomPathToDLLs}");
-		Log.InfoLine($"CustomCSNamesToJS:");
+		Log.WriteLine($"CustomPathToDLLs: {CustomPathToDLLs}");
+		Log.WriteLine($"CustomCSNamesToJS:");
 		foreach (KeyValuePair<string, string> item in CustomCSNamesToJS)
 		{
-			Log.InfoLine($"\t{item.Key}-{item.Value}");
+			Log.WriteLine($"\t{item.Key}-{item.Value}");
 		}
-		Log.InfoLine($"AddSBAtTheTop: {AddSBAtTheTop}");
-		Log.InfoLine($"AddSBAtTheBottom: {AddSBAtTheBottom}");
+		Log.WriteLine($"AddSBAtTheTop: {AddSBAtTheTop}");
+		Log.WriteLine($"AddSBAtTheBottom: {AddSBAtTheBottom}");
+		Log.InfoLine("---");
 	}
 }
 

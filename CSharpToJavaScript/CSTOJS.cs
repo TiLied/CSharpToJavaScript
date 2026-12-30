@@ -300,31 +300,15 @@ public static class CSTOJS
 	{
 		OrderedDictionary<string, string> assemblyMetadata = new();
 
-		Assembly? assemblyEntry = Assembly.GetEntryAssembly();
 		Assembly assemblyExecuting = Assembly.GetExecutingAssembly();
-		
-		AssemblyName[] assemblyEntryNames = assemblyEntry?.GetReferencedAssemblies() ?? [];
+
 		AssemblyName[] assemblyExecutingNames = assemblyExecuting.GetReferencedAssemblies() ?? [];
 		
-		string? assemblyEntryPath = Path.GetDirectoryName(assemblyEntry?.Location);
 		string? assemblyExecutingPath = Path.GetDirectoryName(assemblyExecuting.Location);
 
 		string? objectAssemblyPath = Path.GetDirectoryName(typeof(object).Assembly.Location);
 		
 		string? customPath = Directory.Exists(options.CustomPathToDLLs) ? options.CustomPathToDLLs : null;
-
-		for (int j = 0; j < assemblyEntryNames!.Length; j++)
-		{
-			string _name = assemblyEntryNames[j].Name + ".dll";
-			string _path = string.Empty;
-			
-			if (assemblyEntryPath != null && File.Exists(Path.Combine(assemblyEntryPath, _name)))
-			{
-				_path = Path.Combine(assemblyEntryPath, _name);
-
-				AddAssemblyMetadata(ref assemblyMetadata, options, _name, _path);
-			}
-		}
 		
 		for (int j = 0; j < assemblyExecutingNames!.Length; j++)
 		{
@@ -336,16 +320,6 @@ public static class CSTOJS
 				_path = Path.Combine(assemblyExecutingPath, _name);
 
 				AddAssemblyMetadata(ref assemblyMetadata, options, _name, _path);
-			}
-		}
-	
-		if (assemblyEntryPath != null)
-		{
-			if (File.Exists(Path.Combine(assemblyEntryPath, "CSharpToJavaScript.dll")))
-			{
-				string _path = Path.Combine(assemblyEntryPath, "CSharpToJavaScript.dll");
-
-				AddAssemblyMetadata(ref assemblyMetadata, options, "CSharpToJavaScript.dll", _path);
 			}
 		}
 
@@ -363,20 +337,7 @@ public static class CSTOJS
 		{
 			string _name = string.Empty;
 			string _path = string.Empty;
-
-			for (int j = 0; j < assemblyEntryNames.Length; j++)
-			{
-				_name = assemblyEntryNames[j].Name + ".dll";
-				_path = string.Empty;
-
-				if (objectAssemblyPath != null && File.Exists(Path.Combine(objectAssemblyPath, _name)))
-				{
-					_path = Path.Combine(objectAssemblyPath, _name);
-
-					AddAssemblyMetadata(ref assemblyMetadata, options, _name, _path);
-				}
-			}
-
+			
 			for (int j = 0; j < assemblyExecutingNames.Length; j++)
 			{
 				_name = assemblyExecutingNames[j].Name + ".dll";
@@ -490,16 +451,9 @@ public static class CSTOJS
 		{
 			Log.InfoLine($"+++");
 
-			Log.InfoLine($"assemblyEntryPath: '{assemblyEntryPath}'");
 			Log.InfoLine($"assemblyExecutingPath: '{assemblyExecutingPath}'");
 			Log.InfoLine($"objectAssemblyPath: '{objectAssemblyPath}'");
 			Log.InfoLine($"customPath: '{customPath}'");
-			
-			Log.InfoLine($"assemblyEntryNames: ");
-			for (int i = 0; i < assemblyEntryNames.Length; i++)
-			{
-				Log.WriteLine(assemblyEntryNames[i].ToString());
-			}
 			
 			Log.InfoLine($"assemblyExecutingNames: ");
 			for (int i = 0; i < assemblyExecutingNames.Length; i++)

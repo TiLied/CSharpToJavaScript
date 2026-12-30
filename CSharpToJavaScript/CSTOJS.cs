@@ -475,6 +475,17 @@ public static class CSTOJS
 		for (int i = 0; i < assemblyMetadata.Count; i++)
 		{
 			references[i] = MetadataReference.CreateFromFile(assemblyMetadata.GetAt(i).Value);
+			if (assemblyMetadata.GetAt(i).Key == "CSharpToJavaScript.dll")
+			{
+				PortableExecutableReference _portable = (PortableExecutableReference)references[i];
+				Assembly _assembly = Assembly.LoadFile(Path.GetFullPath(_portable.FilePath));
+
+				string? _versionInCompilation = _assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
+				string? _versionInExecuting = assemblyExecuting.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
+
+				if (_versionInCompilation != _versionInExecuting)
+					Log.WarningLine($"Version in compilation({_versionInCompilation}) differs from the executing assembly({_versionInExecuting}). Expect errors! Please update the 'CSharpToJavaScript' package in your C# project or use the 'CustomPathToDLLs' option.");
+			}
 		}
 
 		if (options.Debug)
